@@ -41,6 +41,15 @@ listener "tcp" {
   cluster_address = "127.0.0.1:8201"
   ${LISTENER_TLS}
 }
+
+# Second listener: the same API on container port 8210. It exists so the server can be reached on host port 8200
+# (map 8210/tcp -> 8200 in the add-on's Network settings) while consumers still use the first listener (e.g. host 9200).
+# No cluster_address on purpose: only the first listener carries cluster (raft) traffic.
+# Disabled by default on the host (config.yaml ports: 8210/tcp: null), so nothing changes until it is mapped.
+listener "tcp" {
+  address = "0.0.0.0:8210"
+  ${LISTENER_TLS}
+}
 HCL
 
 bashio::log.info "Starting OpenBao (api_addr=${API_ADDR})"

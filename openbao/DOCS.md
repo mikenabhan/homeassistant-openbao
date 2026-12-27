@@ -26,3 +26,7 @@ Store the unseal keys and root token somewhere safe, **outside** Home Assistant.
 | `api_addr` | Address clients use to reach OpenBao; defaults to the add-on hostname |
 
 Note: port 8200 is exposed on the host; enable TLS or restrict access if your network is untrusted.
+
+
+## Second listener on host port 8200
+The server also listens on container port `8210` (same API, same TLS). It is not published by default. To serve OpenBao on host port 8200 as well as your existing port, open the add-on's **Network** settings and set `8210/tcp` to `8200`. Do this only after whatever else used host port 8200 is gone.

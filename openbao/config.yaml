@@ -11,8 +11,10 @@ startup: services
 boot: auto
 ports:
   8200/tcp: 8200
+  8210/tcp: null
 ports_description:
   8200/tcp: OpenBao API and web UI
+  8210/tcp: Second API listener (same server). Map it to host port 8200 once the old Vault on that port is retired
 map:
   - ssl:ro
 options:

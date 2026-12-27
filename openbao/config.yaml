@@ -1,5 +1,5 @@
 name: OpenBao
-version: "2.7.4"
+version: "2.7.4-1"
 slug: openbao
 description: Secrets management with OpenBao (integrated Raft storage)
 url: https://github.com/mikenabhan/homeassistant-openbao
@@ -8,7 +8,6 @@ arch:
   - aarch64
 init: false
 startup: services
-boot: auto
 ports:
   8200/tcp: 8200
   8210/tcp: null
